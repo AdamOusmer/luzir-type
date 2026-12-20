@@ -171,9 +171,6 @@ h1 {
   left: var(--pad);
   right: var(--pad);
 }
-.bar span {
-  font-size: 24px;
-}
 input[type="range"] {
   appearance: none;
   width: clamp(90px, 12vw, 234px);
