@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Type by Luzir Studio</title>
+  </head>
+  <body>
+    <main>
+      <a href="/display/">Luzir Display<span>Explore the serif ↓</span></a>
+      <a href="/studio/">Luzir Studio<span>Explore the sans ↓</span></a>
+    </main>
+  </body>
+</html>
+<style>
+  @font-face{font-family:Display;src:url('/fonts/LuzirDisplay-Regular.woff2')}
+  @font-face{font-family:Studio;src:url('/fonts/LuzirStudio-Regular.woff2')}
+  body{margin:0;background:#210e18}
+  main{min-height:100svh;display:grid;grid-template-rows:1fr 1fr}
+  a{display:grid;align-content:center;text-align:center;gap:3vh;text-decoration:none;color:#f7cac6;font:400 min(13vw,22svh)/1.2 Display,serif;letter-spacing:-.035em;background:radial-gradient(ellipse at 50% 135%,#864f5a,transparent 72%)}
+  a+a{background:radial-gradient(ellipse at 50% -35%,#11787b,transparent 72%),#071b1a;color:#b9f8f4;font-family:Studio,sans-serif}
+  span{font:16px Studio,sans-serif;letter-spacing:0;color:white}
+  a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:6px}
+</style>

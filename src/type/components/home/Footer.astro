@@ -1,0 +1,13 @@
+---
+import { family } from '../../family'
+const face = family(Astro.url)
+---
+<footer id="about">
+<div class="credits"><span>A Luzir Studio Project</span><a href="#top">Back to top ↑</a></div>
+<div class="story"><div><h2>About the type</h2><p>{face.serif ? 'Luzir Display began with the five capitals of LUZIR. The leg of the R sweeps just below the baseline. The companion letters build on Bodoni Moda.' : 'Luzir Studio began with the six letters beneath the Luzir wordmark. The circular O and narrow I set the rhythm for the line. The companion letters build on Outfit.'}</p></div>
+<div><h2>Get the family</h2><p>Regular comes in TTF and WOFF2. Enable stylistic set 20 on {face.serif ? "LUZIR" : "STUDIO"} for the original wordmark spacing.</p>
+<a class="download" href={face.download} download>Download family ↓</a>
+<a href={face.license}>SIL Open Font License 1.1</a></div></div>
+<div class="signature">{face.name}</div>
+<div class="credits"><span>© Luzir Studio</span><span>v0.1</span></div>
+</footer>

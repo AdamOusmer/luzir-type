@@ -1,0 +1,21 @@
+---
+import { family } from './family'
+import './style.css'
+const face = family(Astro.url)
+---
+<!doctype html>
+<html lang="en" class={face.serif ? "display" : "studio"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={`Explore ${face.name} and download the font for desktop and web.`} />
+    <title>{face.name} • Type specimen</title>
+    <link rel="preload" href={face.font} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import './script/scroll.js'
+    </script>
+  </body>
+</html>

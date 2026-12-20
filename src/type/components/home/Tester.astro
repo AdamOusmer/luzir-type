@@ -1,0 +1,16 @@
+<section id="tester">
+<div class="head"><h2>Try it</h2><button id="reset">Reset ↺</button></div>
+<div class="tools">
+<label>Setting<select id="style"><option>Regular</option><option>Wordmark</option></select></label>
+<label>Leading<input type="range" id="leading" min="85" max="185" value="110"><output>110</output></label>
+<label>Size<input type="range" id="size" min="20" max="180" value="84"><output>84</output></label>
+<label>Tracking<input type="range" id="track" min="-60" max="80" value="-30"><output>−30</output></label>
+</div>
+<textarea id="sample" aria-label="Type your own text" spellcheck="false">Let’s make
+light dance.</textarea>
+<div class="choices"><button>Original</button><button>Português</button><button>Numbers</button><button>Currency</button><button id="fixed" aria-pressed="false">Tabular figures</button></div>
+</section>
+
+<script>
+  import '../../script/tester.js'
+</script>
