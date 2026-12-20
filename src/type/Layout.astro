@@ -9,6 +9,8 @@ const face = family(Astro.url)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content={`Explore ${face.name} and download the font for desktop and web.`} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/butterfly.svg" />
     <title>{face.name} • Type specimen</title>
     <link rel="preload" href={face.font} as="font" type="font/woff2" crossorigin />
   </head>

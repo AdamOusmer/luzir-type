@@ -1,0 +1,32 @@
+---
+import '../anna/styles/site.css';
+import cut from '../type/AnnaLuz-Cut.woff2?url';
+import Header from '../type/components/home/Header.astro';
+import Hero from '../anna/components/Hero.astro';
+import Specimen from '../anna/components/Specimen.astro';
+import Tester from '../anna/components/Tester.astro';
+import Glyphs from '../anna/components/Glyphs.astro';
+import Footer from '../anna/components/Footer.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Try Anna Luz, a variable sans from Luzir Studio with three sets of numerals."/>
+    <title>Anna Luz • Luzir Type</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/butterfly.svg"/>
+    <link rel="preload" as="font" type="font/woff2" href={cut} crossorigin/>
+  </head>
+  <body>
+    <Header download="/fonts/Anna-Luz.zip"/>
+    <main>
+      <Hero />
+      <Specimen />
+      <Tester />
+      <Glyphs />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,24 +1,70 @@
+---
+import Arrow from '../collection/Arrow.astro';
+import Butterfly from '../collection/Butterfly.svg';
+import Folds from '../collection/Folds.astro';
+import Catalog from '../collection/Catalog.astro';
+import '../collection/landing.css';
+import anna from '../type/AnnaLuz-Cut.woff2?url';
+
+const repository = 'https://github.com/AdamOusmer/luzir-type';
+---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
-    <title>Type by Luzir Studio</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#131517" />
+    <meta name="description" content="Three open-source typefaces by Luzir Studio in Montréal. Compare Luzir Display, Luzir Studio and Anna Luz, then download the desktop and web fonts." />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/butterfly.svg" />
+    <link rel="preload" href="/fonts/LuzirDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={anna} as="font" type="font/woff2" crossorigin />
+    <title>Luzir Type — Open-source fonts by Luzir Studio</title>
   </head>
   <body>
     <main>
-      <a href="/display/">Luzir Display<span>Explore the serif ↓</span></a>
-      <a href="/studio/">Luzir Studio<span>Explore the sans ↓</span></a>
+      <section class="cover" id="top" aria-labelledby="title">
+        <Folds />
+        <header>
+          <a class="brand" href="#top"><Butterfly width="38" height="38" aria-hidden="true"/> Luzir Studio</a>
+          <nav aria-label="Main"><a href="#typefaces">Typefaces</a><a href="#license">License</a></nav>
+          <a class="source" href={repository}>GitHub</a>
+        </header>
+        <div class="title">
+          <h1 id="title">Luzir Type</h1>
+          <p>Open-source typefaces from Montréal</p>
+        </div>
+        <div class="bar">
+          <a href="#typefaces"><Arrow direction="down" /> Explore the collection</a>
+          <button id="motion" type="button" hidden aria-label="Pause animation">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+              <path class="pause" d="M5 3h2.5v12H5zM10.5 3H13v12h-2.5z"/>
+              <path class="play" d="M5 2.5 15 9 5 15.5z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+      <Catalog />
     </main>
+    <footer id="license">
+      <div class="bar"><a class="brand" href="#top"><Butterfly width="36" height="36" aria-hidden="true"/> Luzir Studio</a>
+        <a href="#top">Back to top <Arrow direction="up" /></a></div>
+      <div class="details">
+        <div>
+          <h2>License</h2>
+          <p>Use these fonts in personal and commercial projects. Each download includes the SIL Open Font License 1.1. Keep it with the fonts when you share them.</p>
+          <a class="under" href="https://openfontlicense.org/open-font-license-official-text/">Read the license <Arrow /></a>
+        </div>
+        <div>
+          <h2>Source files</h2>
+          <p>Explore the letterforms, build the fonts or suggest a change on GitHub.</p>
+          <a class="under" href={repository}>Luzir Display &amp; Studio</a>
+          <a class="under" href="https://github.com/AdamOusmer/anna-luz">Anna Luz</a>
+        </div>
+      </div>
+      <div class="signature" aria-hidden="true">Luzir Type</div>
+      <div class="bar"><span>© {new Date().getFullYear()} Luzir Studio</span><span>Montréal, Québec</span></div>
+    </footer>
+    <script>import '../type/script/scroll.js';</script>
   </body>
 </html>
-<style>
-  @font-face{font-family:Display;src:url('/fonts/LuzirDisplay-Regular.woff2')}
-  @font-face{font-family:Studio;src:url('/fonts/LuzirStudio-Regular.woff2')}
-  body{margin:0;background:#210e18}
-  main{min-height:100svh;display:grid;grid-template-rows:1fr 1fr}
-  a{display:grid;align-content:center;text-align:center;gap:3vh;text-decoration:none;color:#f7cac6;font:400 min(13vw,22svh)/1.2 Display,serif;letter-spacing:-.035em;background:radial-gradient(ellipse at 50% 135%,#864f5a,transparent 72%)}
-  a+a{background:radial-gradient(ellipse at 50% -35%,#11787b,transparent 72%),#071b1a;color:#b9f8f4;font-family:Studio,sans-serif}
-  span{font:16px Studio,sans-serif;letter-spacing:0;color:white}
-  a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:6px}
-</style>

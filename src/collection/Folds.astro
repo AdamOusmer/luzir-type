@@ -1,0 +1,94 @@
+<canvas aria-hidden="true"></canvas>
+<style>
+  canvas {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    mix-blend-mode:screen;
+  }
+</style>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.cover canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#motion')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reduced.matches;
+  let shown = false;
+  let frame = 0;
+  let previous = 0;
+  let elapsed = 0;
+  let width = 0;
+  let height = 0;
+  let silk: CanvasGradient;
+
+  function paint(t: number) {
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = silk;
+    ctx.lineWidth = Math.max(.65, width / 1920);
+    const count = Math.min(190, Math.max(98, Math.ceil(width / 8)));
+    const phase = t * .36;
+    for (let i = 0; i <= count; i++) {
+      const u = i / count;
+      const swell = Math.sin(phase + u * 3.1);
+      const fold = Math.cos(phase * .72 - u * 4);
+      const center = height * (.765 + .09 * u + .039 * swell);
+      const x = width * (.51 + .075 * fold);
+      const slope = height * (.21 - .35 * u + .044 * fold);
+      ctx.globalAlpha = (.15 + .56 * Math.sin(Math.PI * u) ** 2) * (.92 + .08 * Math.sin(i * 24.7));
+      ctx.beginPath();
+      ctx.moveTo(-2, height * (.39 + .58 * u + .05 * fold));
+      ctx.bezierCurveTo(width * .23, height * (.43 + .79 * u + .075 * swell),
+        x - width * .22, center + slope, x, center);
+      ctx.bezierCurveTo(x + width * .22, center - slope,
+        width * .78, height * (1.22 - .93 * u + .09 * fold),
+        width + 2, height * (.82 - .51 * u + .05 * swell));
+      ctx.stroke();
+    }
+  }
+
+  function draw(now: number) {
+    if (!previous || now - previous >= 32) {
+      if (previous) elapsed += Math.min(now - previous, 100) / 1000;
+      previous = now;
+      paint(elapsed);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    previous = 0;
+    toggle.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+    toggle.title = toggle.getAttribute('aria-label')!;
+    if (playing && shown && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+
+  new ResizeObserver(() => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(2600000 / (width * height)));
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    silk = ctx.createLinearGradient(0, 0, width, 0);
+    silk.addColorStop(0, '#c65160');
+    silk.addColorStop(.19, '#f29b8c');
+    silk.addColorStop(.38, '#c09587');
+    silk.addColorStop(.52, '#bbafa0');
+    silk.addColorStop(.67, '#91c0b7');
+    silk.addColorStop(.83, '#5bcac8');
+    silk.addColorStop(1, '#197978');
+    paint(elapsed);
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    shown = entry.isIntersecting;
+    sync();
+  }).observe(canvas);
+  toggle.hidden = false;
+  toggle.onclick = () => { playing = !playing; sync(); };
+  reduced.onchange = () => { playing = !reduced.matches; sync(); };
+  document.addEventListener('visibilitychange', sync);
+  sync();
+</script>

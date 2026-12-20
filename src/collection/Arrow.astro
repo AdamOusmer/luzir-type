@@ -1,0 +1,13 @@
+---
+interface Props { direction?: 'up' | 'down' | 'away' | 'download' }
+const { direction = 'away' } = Astro.props;
+---
+<svg class={`arrow-${direction}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20">
+  {direction === 'download' ? <path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5" /> :
+    <path d="M12 21V3m-8 8 8-8 8 8" />}
+</svg>
+<style>
+  svg { flex: none; }
+  .arrow-down { transform: rotate(180deg); }
+  .arrow-away { transform: rotate(45deg); }
+</style>

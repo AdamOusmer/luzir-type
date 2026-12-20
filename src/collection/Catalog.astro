@@ -1,0 +1,63 @@
+---
+import Arrow from './Arrow.astro';
+
+const fonts = [
+  { slug: 'display', name: 'Luzir Display', style: 'Display serif', cut: 'Regular', zip: 'LuzirDisplay' },
+  { slug: 'studio', name: 'Luzir Studio', style: 'Geometric sans', cut: 'Regular', zip: 'LuzirStudio' },
+  { slug: 'anna-luz', name: 'Anna Luz', style: 'Variable sans', cut: '400–700', zip: 'Anna-Luz' },
+];
+---
+<section id="typefaces">
+  <div class="bar">
+    <h2>Typefaces <sup>03</sup></h2>
+    <button id="reset" type="button">Reset <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg></button>
+  </div>
+  <div class="tester">
+    <label class="entry">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m3 13 11-11 4 4-11 11-5 1zM11 5l4 4"/></svg>
+      <input type="text" maxlength="60" aria-label="Compare text across all typefaces" placeholder="Type here to compare all three" autocomplete="off" />
+    </label>
+    <label>Size <input type="range" id="size" min="18" max="170" value="96" /><output for="size">96 px</output></label>
+  </div>
+  {fonts.map(font => (
+    <article class={font.slug}>
+      <a class="specimen" href={'/' + font.slug + '/'} aria-label={'Explore ' + font.name}>
+        <span class="sample">{font.name}</span>
+        <span class="metadata"><strong>{font.name}</strong><span>{font.style}</span><span>{font.cut}</span></span>
+        <span class="view">Specimen <Arrow /></span>
+      </a>
+      <a class="download" href={'/fonts/' + font.zip + '.zip'} download aria-label={'Download ' + font.name} title={'Download ' + font.name + ' for desktop and web'}><Arrow direction="download" /></a>
+    </article>
+  ))}
+</section>
+<script>
+  const catalog = document.querySelector<HTMLElement>('#typefaces')!;
+  const input = catalog.querySelector<HTMLInputElement>('.entry input')!;
+  const size = catalog.querySelector<HTMLInputElement>('#size')!;
+  const output = catalog.querySelector('output')!;
+  const samples = Array.from(catalog.querySelectorAll<HTMLElement>('.sample'), element => ({
+    element, name: element.textContent
+  }));
+  let automatic = true;
+  function updateSize() {
+    if (automatic) size.value = String(Math.min(126, Math.round(innerWidth * (innerWidth < 760 ? .125 : .073))));
+    catalog.style.setProperty('--size', size.value + 'px');
+    output.value = size.value + ' px';
+  }
+  function updateSample() {
+    const value = input.value.trim();
+    for (const {element, name} of samples) element.textContent = value || name;
+    catalog.classList.toggle('comparing', Boolean(value));
+  }
+  size.oninput = () => { automatic = false; updateSize(); };
+  input.oninput = updateSample;
+  catalog.querySelector<HTMLButtonElement>('#reset')!.onclick = () => {
+    automatic = true;
+    input.value = '';
+    updateSample();
+    updateSize();
+  };
+  addEventListener('resize', updateSize);
+  updateSize();
+  updateSample();
+</script>
